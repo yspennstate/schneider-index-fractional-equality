@@ -1,0 +1,457 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\interior}{int}
+\DeclareMathOperator{\bd}{bd}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Equality in the fractional subadditivity of the Schneider index]{Equality in the fractional subadditivity of the
+Schneider non-convexity index in the plane}
+\author{Yitzchak Shmalo}
+\date{27 November 2026}
+\hypersetup{pdftitle={Equality in the fractional subadditivity of the Schneider non-convexity index in the
+plane},pdfauthor={Yitzchak Shmalo}}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{52A40, 52A10}
+\keywords{Minkowski sum, Schneider non-convexity index, fractional partition, equality case}
+
+\begin{abstract}
+The Schneider non-convexity index is fractionally subadditive: the index of a Minkowski sum of compact sets in
+$\mathbb{R}^n$ is at most the weighted sum of the indices of the partial sums over the sets of a fractional partition.
+Meyer proved this inequality, found its equality cases on the line, and asked for them in higher dimensions. We give a
+sufficient condition for equality in every dimension: a direction in which every set of positive weight contains or
+misses the summands whose hulls have a nondegenerate face, and in which every partial sum of positive weight has the
+index of its face. In the plane, when the hulls of the summands are polygons with interior and the full set does not
+carry weight one, the condition is also necessary. For compact planar sets with hulls of nonempty interior, and the
+full set of weight less than one, equality holds exactly when the weighted sum equals the supremum of the indices of the
+faces of the full sum.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a compact set $A\subset\mathbb{R}^n$, the Schneider non-convexity index~\cite{Sch75} is
+\[
+c(A)=\inf\{\lambda\ge0:\ A+\lambda\conv A\ \text{is convex}\}.
+\]
+It vanishes exactly on convex sets and is invariant under translations and invertible linear maps; see~\cite{Sch75}
+and the survey~\cite{FMMZ}. Write $[m]=\{1,\dots,m\}$. A \emph{fractional partition} of $[m]$ is a function $\beta$ from
+the subsets of $[m]$ to $[0,1]$ with $\sum_{S\ni i}\beta(S)=1$ for every $i\in[m]$. For compact sets
+$A_1,\dots,A_m$ and $S\subset[m]$ put
+\[
+A_S=\sum_{i\in S}A_i,\qquad A_\emptyset=\{0\},\qquad K_S=\conv A_S=\sum_{i\in S}\conv A_i,\qquad K=K_{[m]}.
+\]
+Meyer~\cite[Theorem~1.1]{Me25} proved that for nonempty compact $A_1,\dots,A_m\subset\mathbb{R}^n$ and every
+fractional partition $\beta$ of $[m]$,
+\begin{equation}\label{eq:frac}
+c(A_{[m]})\le\sum_{S\subset[m]}\beta(S)\,c(A_S),
+\end{equation}
+the analogue for $c$ of the fractional superadditivity of volume studied by Barthe and Madiman~\cite{BM}. On the line,
+when every $A_i$ has at least two points, he showed that equality holds if and only if $\beta([m])=1$, or every $A_S$
+with $\beta(S)>0$ is an interval~\cite[Theorem~1.1]{Me25}. The equality cases for $n\ge2$ are posed as open
+in~\cite[Remark~3.3]{Me24}. The difficulty is that $c(A+B)<c(A)$ can fail for a convex set $B$: for the set
+$A=([0,1]\cup[2,3])\times\{0\}$ and the segment $B=\{0\}\times[0,1]$ one has $c(A)=c(A+B)=1/3$. Two other questions
+of Meyer on the index, the smallest index of a sum of $k$ sets on the line and finite convexification by exposed sets,
+are answered in~\cite{ShLine,ShExp}; the first uses the cover bound of Lemma~\ref{lem:cover} below, but neither paper
+treats equality in~\eqref{eq:frac}.
+
+This paper treats the equality case in the plane. For a unit vector $u$ and a compact set $X$ let
+$F(X,u)=\{x\in X:\langle x,u\rangle=\max_{y\in X}\langle y,u\rangle\}$ be the face of $X$ in direction $u$, and put
+\[
+J(u)=\{i\in[m]:\ F(\conv A_i,u)\ \text{is not a single point}\}.
+\]
+Consider the two conditions
+\begin{itemize}
+\item[(a)] every $S$ with $\beta(S)>0$ satisfies $J(u)\subset S$ or $J(u)\cap S=\emptyset$;
+\item[(b)] every $S$ with $\beta(S)>0$ satisfies $c(F(A_S,u))=c(A_S)$.
+\end{itemize}
+
+\begin{theorem}\label{thm:suff}
+Let $A_1,\dots,A_m\subset\mathbb{R}^n$ be nonempty compact sets and $\beta$ a fractional partition of $[m]$. If (a) and
+(b) hold for some unit vector $u$, then equality holds in~\eqref{eq:frac}.
+\end{theorem}
+
+\begin{theorem}\label{thm:poly}
+Let $A_1,\dots,A_m\subset\mathbb{R}^2$ be compact sets such that every $\conv A_i$ is a polygon with nonempty
+interior, and let $\beta$ be a fractional partition of $[m]$. Equality holds in~\eqref{eq:frac} if and only if
+$\beta([m])=1$, or (a) and (b) hold for some unit vector $u$. When the common value of the two sides is positive, every
+such $u$ is an outward normal of an edge of one of the polygons $\conv A_i$.
+\end{theorem}
+
+\begin{theorem}\label{thm:faces}
+Let $A_1,\dots,A_m\subset\mathbb{R}^2$ be compact sets whose convex hulls have nonempty interior, and let $\beta$ be a
+fractional partition of $[m]$ with $\beta([m])<1$. Equality holds in~\eqref{eq:frac} if and only if
+\[
+\sum_{S\subset[m]}\beta(S)\,c(A_S)=\sup_{|u|=1}c\bigl(F(A_{[m]},u)\bigr).
+\]
+\end{theorem}
+
+The alternative $\beta([m])=1$ in Theorem~\ref{thm:poly} and the hypothesis $\beta([m])<1$ in Theorem~\ref{thm:faces}
+are needed: if $\beta([m])=1$
+both sides of~\eqref{eq:frac} are $c(A_{[m]})$, while a polygon with a small open disc removed from its interior has
+positive index and only convex faces. Meyer's example above satisfies (a) and (b) for the partition into singletons at
+$u=(0,1)$, with $J(u)=\{1\}$, so it is an instance of Theorem~\ref{thm:suff}; its convex hulls are segments, and
+Theorem~\ref{thm:poly} does not apply to it. Section~\ref{sec:ex} gives a planar example with equality and one with
+strict inequality, and shows that $J(u)$ has to be read on the convex hulls. The rest of the paper is organized as
+follows.
+
+{\small
+\begin{tabular}{lp{0.78\textwidth}}
+\toprule
+Section & Content\\ \midrule
+\ref{sec:prelim} & the index and faces (Lemma~\ref{lem:basic}); two results of Meyer; real weights on the line
+(Remark~\ref{rem:real})\\
+\ref{sec:suff} & proof of Theorem~\ref{thm:suff}\\
+\ref{sec:struct} & removing the full set (Lemma~\ref{lem:renorm}); the structure of an equality case
+(Lemma~\ref{lem:struct})\\
+\ref{sec:faces} & interior points (Lemma~\ref{lem:interior}); faces decide (Proposition~\ref{prop:faces}); proofs of
+Theorems~\ref{thm:faces} and~\ref{thm:poly}\\
+\ref{sec:ex} & an equality case, a strict case, and the role of the hulls in $J(u)$\\
+\ref{sec:open} & the cases left open\\ \bottomrule
+\end{tabular}}
+
+\section{Preliminaries}\label{sec:prelim}
+
+For a compact set $A$ with $K_A=\conv A$ and $0\le q<1$ put
+\[
+U_q(A)=(1-q)A+qK_A=(1-q)\bigl(A+\tfrac{q}{1-q}K_A\bigr).
+\]
+Since $\conv U_q(A)=K_A$, the set $U_q(A)$ is convex if and only if $U_q(A)=K_A$.
+
+\begin{lemma}\label{lem:basic}
+Let $A$ be compact and $K_A=\conv A$.
+\begin{enumerate}
+\item $A+\lambda K_A$ is convex for every $\lambda\ge c(A)$. Hence $c(A)\le\lambda$ if and only if
+$U_q(A)=K_A$ for $q=\lambda/(1+\lambda)$.
+\item $U_q(A)\subset U_{q'}(A)$ for $0\le q\le q'<1$.
+\item For every unit vector $u$, $F(A+B,u)=F(A,u)+F(B,u)$ for compact $B$, $F(K_A,u)=\conv F(A,u)$, and
+$c(F(A,u))\le c(A)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $A+\lambda K_A$ is convex and $\mu>\lambda$, then $A+\mu K_A=(A+\lambda K_A)+(\mu-\lambda)K_A$ is convex. A set
+of the form $A+\lambda K_A$ is convex exactly when it equals $(1+\lambda)K_A$, and this condition is closed in
+$\lambda$, so it holds at $\lambda=c(A)$.
+(2) For $a\in A$ and $k\in K_A$, $(1-q)a+qk=(1-q')a+q'k'$ with $k'=\bigl((q'-q)a+qk\bigr)/q'\in K_A$ when $q'>0$.
+(3) The first two identities are standard. If $A+\lambda K_A=(1+\lambda)K_A$, taking faces in direction $u$ gives
+$F(A,u)+\lambda\conv F(A,u)=(1+\lambda)\conv F(A,u)$, which is convex.
+\end{proof}
+
+We use two results of Meyer. The first is a consequence of the three-set inequality
+$c(A+B+C)\le\max\{c(A+B),c(B+C)\}$ of Fradelizi, Madiman, Marsiglietti and Zvavitch~\cite{FMMZ}; it is stated
+in~\cite[Lemma~3.1 and Remark~3.1]{Me25}.
+
+\begin{lemma}[{\cite[Remark~3.1]{Me25}}]\label{lem:cover}
+For nonempty compact $A_1,\dots,A_m\subset\mathbb{R}^n$ and $S_1,\dots,S_t\subset[m]$,
+$c(A_{S_1\cup\dots\cup S_t})\le\max_j c(A_{S_j})$.
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma~2.1]{Me25}}]\label{lem:line}
+For a compact set $X\subset\mathbb{R}$ with at least two points, $c(X)=G(X)/|\conv X|$, where $G(X)$ is the largest
+length of a bounded component of $\conv X\setminus X$, and $G(X)=0$ if there is none.
+\end{lemma}
+
+\begin{remark}\label{rem:real}
+The equality statement on the line in~\cite[Theorem~1.1]{Me25} covers every fractional partition. Its proof
+in~\cite{Me25} is written for rational weights, and~\cite[Lemma~3.2]{Me25} passes from rational to real weights for the
+inequality. The equality case passes in the same way. Let $P$ be the set of $S$ with $\beta(S)>0$ and let $\Omega$ be
+the set of $\gamma\in(0,\infty)^P$ with $\sum_{S\in P,\,S\ni i}\gamma(S)=1$ for all $i$. Then $\Omega$ is a relatively
+open subset of an affine subspace defined over $\mathbb{Q}$ and contains $\beta$, so it contains rational points. The
+function $\gamma\mapsto\sum_{S\in P}\gamma(S)c(A_S)-c(A_{[m]})$ is affine and, by~\eqref{eq:frac}, nonnegative on
+$\Omega$; if it vanishes at $\beta$, it vanishes on all of $\Omega$. Both alternatives in Meyer's equality statement
+depend only on $P$, so they transfer from a rational point of $\Omega$ to $\beta$.
+\end{remark}
+
+\section{The sufficient condition}\label{sec:suff}
+
+\begin{proof}[Proof of Theorem~\ref{thm:suff}]
+Write $J=J(u)$. For $i\notin J$ the face $F(A_i,u)$ is a nonempty subset of the point $F(\conv A_i,u)$, hence a point.
+If $J=\emptyset$, every $F(A_S,u)$ is a point, so (b) gives $c(A_S)=0$ whenever $\beta(S)>0$; the right side
+of~\eqref{eq:frac} is $0$, and equality holds. Let $J\ne\emptyset$ and fix $j\in J$. By Lemma~\ref{lem:basic}(3),
+$F(A_S,u)=F(A_J,u)+\sum_{i\in S\setminus J}F(A_i,u)$ is a translate of $F(A_J,u)$ when $J\subset S$, and $F(A_S,u)$ is a
+point when $S\cap J=\emptyset$. By (a), the sets $S$ with $\beta(S)>0$ that contain $j$ are exactly those that contain
+$J$, and their weights add up to $1$. Using (b) and then Lemma~\ref{lem:basic}(3),
+\[
+\sum_S\beta(S)c(A_S)=\sum_S\beta(S)c(F(A_S,u))=\sum_{S\supset J}\beta(S)\,c(F(A_J,u))=c(F(A_{[m]},u))\le c(A_{[m]}).
+\]
+Together with~\eqref{eq:frac} this is equality.
+\end{proof}
+
+\section{The structure of an equality case}\label{sec:struct}
+
+The next two lemmas hold in every dimension and for real weights.
+
+\begin{lemma}\label{lem:renorm}
+Let $0<\beta([m])<1$ and define $\beta'(S)=\beta(S)/(1-\beta([m]))$ for $S\ne[m]$ and $\beta'([m])=0$. Then $\beta'$
+is a fractional partition, and equality holds in~\eqref{eq:frac} for $\beta$ if and only if it holds for $\beta'$.
+\end{lemma}
+
+\begin{proof}
+For each $i$, $\sum_{S\ni i,\,S\ne[m]}\beta(S)=1-\beta([m])$. With $t=c(A_{[m]})$ and $T'=\sum_S\beta'(S)c(A_S)$, the
+right side of~\eqref{eq:frac} for $\beta$ is $\beta([m])\,t+(1-\beta([m]))\,T'$, which equals $t$ if and only if
+$T'=t$.
+\end{proof}
+
+\begin{lemma}\label{lem:struct}
+Let $A_1,\dots,A_m\subset\mathbb{R}^n$ be nonempty compact sets and $\beta$ a fractional partition of $[m]$ with
+$\beta([m])=0$. Suppose equality holds in~\eqref{eq:frac} and $t=c(A_{[m]})>0$. Let $P$ be the set of $S$ with
+$\beta(S)>0$. Then there are $i\in[m]$ and a nonempty $Z\subset[m]\setminus\{i\}$ such that
+\begin{enumerate}
+\item $c(A_S)=t$ for $S\in P$ with $i\in S$, and $c(A_S)=0$ for $S\in P$ with $i\notin S$;
+\item $A_Z$ is convex;
+\item every $S\in P$ with $i\in S$ contains $[m]\setminus Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The sets $S\in P$ with $c(A_S)<t$ do not cover $[m]$, since otherwise Lemma~\ref{lem:cover} would give
+$c(A_{[m]})<t$. Choose $i$ in none of them. Then $c(A_S)\ge t$ for every $S\in P$ containing $i$, and these weights add
+up to $1$, so
+\[
+t=\sum_{S\in P}\beta(S)c(A_S)\ge\sum_{S\in P,\,S\ni i}\beta(S)c(A_S)\ge t.
+\]
+Hence $c(A_S)=t$ for $S\in P$ containing $i$ and $c(A_S)=0$ for the others, which is (1). Let $Z$ be the union of the
+$S\in P$ not containing $i$, so $i\notin Z$. By Lemma~\ref{lem:cover}, $c(A_Z)=0$ if $Z\ne\emptyset$, which is (2).
+Let $e\notin Z$. Every $S\in P$ containing $e$ contains $i$, and the sets of $P$ containing $e$ and those containing $i$
+both have total weight $1$; since all weights in $P$ are positive, the two families coincide. So every $S\in P$
+containing $i$ contains $e$, which is (3). If $Z$ were empty, (3) would force every $S\in P$ containing $i$ to be
+$[m]$, contradicting $\beta([m])=0$.
+\end{proof}
+
+\section{Faces decide in the plane}\label{sec:faces}
+
+In this section $A_1,\dots,A_m\subset\mathbb{R}^2$ are compact and every $K_{\{i\}}=\conv A_i$ has nonempty interior.
+We use that an open convex set whose closure is a convex body $L$ equals $\interior L$~\cite[Theorem~6.3]{Ro}, and
+that $\bd L$ is the union of the faces $F(L,u)$.
+
+\begin{lemma}\label{lem:interior}
+Let $S,Z\subset[m]$ with $S\cup Z=[m]$ and $W=Z\setminus S\ne\emptyset$, suppose $A_Z$ is convex, and let
+$0<r<1$ with $U_r(A_S)=K_S$. Then every $x\in\interior K$ has a neighbourhood contained in $U_q(A_{[m]})$ for some
+$q<r$.
+\end{lemma}
+
+\begin{proof}
+Put $E=[m]\setminus Z$ and $Y=S\cap Z$, so that $S$ is the disjoint union of $E$ and $Y$, $Z$ is the disjoint union of
+$Y$ and $W$, and $[m]$ is the disjoint union of $S$ and $W$. Since $A_Z$ is convex, $A_Y+A_W=A_Z=K_Z$. The set
+$K_Y+\interior K_W$ is open, convex and dense in $K_Z$, so it equals $\interior K_Z$; likewise
+$(1-r)K_Z+r\interior K_Z=\interior K_Z$ and $K_E+\interior K_Z=\interior K$. Since $(1-r)A_Y+rK_Y\subset K_Y$,
+\begin{align*}
+\interior K&=K_E+(1-r)K_Z+r\interior K_Z=K_E+(1-r)A_Y+(1-r)A_W+rK_Y+r\interior K_W\\
+&\subset K_E+K_Y+(1-r)A_W+r\interior K_W=U_r(A_S)+(1-r)A_W+r\interior K_W.
+\end{align*}
+So $x=(1-r)a+rk$ with $a=a_S+a_W\in A_S+A_W=A_{[m]}$ and $k=k_S+k_W\in K_S+\interior K_W\subset\interior K$. The
+point $\bigl(x'-(1-q)a\bigr)/q$ depends continuously on $(x',q)$ near $(x,r)$ and equals $k$ at $(x,r)$, so it lies in
+$K$ for $|x'-x|<\delta$ and $|q-r|<\delta$, for some $\delta>0$. Then the disc of radius $\delta$ about $x$ lies in
+$U_q(A_{[m]})$ for $q=\max\{r-\delta/2,\,r/2\}$.
+\end{proof}
+
+\begin{proposition}\label{prop:faces}
+Under the hypotheses of Lemma~\ref{lem:interior} with $t=c(A_S)>0$ and $r=t/(1+t)$, one has
+$\sup_{|u|=1}c(F(A_{[m]},u))\ge t$ or $c(A_{[m]})<t$.
+\end{proposition}
+
+\begin{proof}
+Write $A=A_{[m]}$ and suppose $s=\sup_uc(F(A,u))<t$. Put $q_0=s/(1+s)<r$. For every $u$,
+$c(F(A,u))\le s$, so by Lemma~\ref{lem:basic} $F(K,u)=\conv F(A,u)=U_{q_0}(F(A,u))\subset U_{q_0}(A)$. Hence
+$\bd K\subset U_{q_0}(A)$. Fix $d\in(0,1)$ with $q_1=(1-d)q_0+d<r$. Since
+$(1-d)\bigl((1-q_0)a+q_0k\bigr)+dk'=(1-q_1)a+\bigl((1-d)q_0k+dk'\bigr)$ and the last term lies in $q_1K$,
+\[
+U_{q_1}(A)\supset(1-d)U_{q_0}(A)+dK\supset(1-d)\bd K+dK.
+\]
+Let $y\in K$ lie outside $(1-d)\bd K+dK$, so that $y-dK$ misses $(1-d)\bd K$. Since $y\in K$, the set $y-dK$ contains
+$(1-d)y$, which lies in $(1-d)K$ and hence in $(1-d)\interior K$. Being connected, $y-dK$ lies in $(1-d)\interior K$. Thus every such $y$ lies in $C_d=\{y:\ y-dK\subset(1-d)K\}$. This set is compact,
+and it lies in $\interior K$: for $k_0\in\interior K$ and $y\in C_d$, $y=(y-dk_0)+dk_0\in(1-d)K+d\interior K\subset
+\interior K$. Cover $C_d$ by finitely many of the neighbourhoods of Lemma~\ref{lem:interior}, and let $q<r$ be the
+largest of their parameters and $q_1$. By Lemma~\ref{lem:basic}(2), $U_q(A)\supset C_d\cup\bigl((1-d)\bd K+dK\bigr)=K$,
+so $c(A)\le q/(1-q)<t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:faces}]
+Let $T$ be the right side of~\eqref{eq:frac}, $t=c(A_{[m]})$ and $s=\sup_uc(F(A_{[m]},u))$. By
+Lemma~\ref{lem:basic}(3) and~\eqref{eq:frac}, $s\le t\le T$, so $T=s$ implies equality. Conversely let $t=T$. If $t=0$
+then $s=0=T$. Let $t>0$. By Lemma~\ref{lem:renorm} we may assume $\beta([m])=0$; this does not change $t$ or $T=t$. Take
+$i$ and $Z$ from Lemma~\ref{lem:struct} and some $S$ with $\beta(S)>0$ and $i\in S$. Then $c(A_S)=t$, $S\supset
+[m]\setminus Z$, $S\ne[m]$ and $A_Z$ is convex, so $S\cup Z=[m]$ and $W=Z\setminus S=[m]\setminus S\ne\emptyset$. By
+Lemma~\ref{lem:basic}(1), $U_r(A_S)=K_S$ for $r=t/(1+t)$, and Proposition~\ref{prop:faces} gives $s\ge t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:poly}]
+If $\beta([m])=1$ there is nothing to prove, and the other alternative gives equality by Theorem~\ref{thm:suff}. Let
+$\beta([m])<1$ and suppose equality holds, with common value $t$. If $u$ is not an outward edge normal of any
+$\conv A_i$, then $J(u)=\emptyset$ and every $F(A_S,u)$ is a point. If $t=0$, every $c(A_S)$ with $\beta(S)>0$ is
+$0$, and (a) and (b) hold at any such $u$.
+
+Let $t>0$. By Theorem~\ref{thm:faces}, $\sup_uc(F(A_{[m]},u))=t$. The faces in directions that are not edge normals are
+points, and there are finitely many edge normals, so $c(F(A_{[m]},u))=t$ for some edge normal $u$. Pass to $\beta'$
+as in Lemma~\ref{lem:renorm} if $\beta([m])>0$ (otherwise $\beta'=\beta$). Applying~\eqref{eq:frac} to the faces
+$F(A_i,u)$ and then Lemma~\ref{lem:basic}(3),
+\[
+t=c(F(A_{[m]},u))\le\sum_S\beta'(S)\,c(F(A_S,u))\le\sum_S\beta'(S)\,c(A_S)=t,
+\]
+so $c(F(A_S,u))=c(A_S)$ whenever $\beta'(S)>0$. Together with $c(F(A_{[m]},u))=t$ this gives (b) for $\beta$.
+
+For (a), let $J=J(u)$. Each $F(A_i,u)$ lies on a line orthogonal to $u$; translating it onto $u^\perp$ gives a set
+$B_i\subset u^\perp\cong\mathbb{R}$, with $F(A_S,u)$ a translate of $B_S$. The set $B_i$ has at least two points
+exactly when $i\in J$, and is a point otherwise. Since $t>0$, $J\ne\emptyset$. For nonempty $R\subset J$ let
+$\gamma(R)$ be the sum of $\beta'(S)$ over the $S$ with $S\cap J=R$. For $j\in J$, $\sum_{R\ni j}\gamma(R)=\sum_{S\ni j}
+\beta'(S)=1$, so $\gamma$ is a fractional partition of $J$. Since $B_S$ is a translate of $B_{S\cap J}$, and a point when
+$S\cap J=\emptyset$,
+\[
+c(B_J)=t=\sum_S\beta'(S)\,c(B_S)=\sum_{R\subset J}\gamma(R)\,c(B_R).
+\]
+By Meyer's equality theorem on the line~\cite[Theorem~1.1]{Me25} and Remark~\ref{rem:real}, either $\gamma(J)=1$ or
+every $B_R$ with $\gamma(R)>0$ is an interval; the second would make the right side $0$. So $\gamma(J)=1$, that is,
+every $S$ with $\beta'(S)>0$ that meets $J$ contains $J$. The set $[m]$ contains $J$, so (a) holds for $\beta$. Finally,
+if (a) and (b) hold at some $u$ with $J(u)=\emptyset$, every $F(A_S,u)$ is a point and (b) forces the common value to be
+$0$; so when it is positive, $J(u)\ne\emptyset$ and $u$ is an outward edge normal.
+\end{proof}
+
+\section{Examples}\label{sec:ex}
+
+Let $A_1=\{0,2\}\times[0,1]$ and let $\Delta$ be the triangle with vertices $(0,0)$, $(1,0)$, $(0,1)$. Use the
+fractional partition $\beta(\{1,2\})=\beta(\{2,3\})=\beta(\{1,3\})=1/2$. A product $X\times[0,h]$ with $X\subset\mathbb{R}$
+compact and $h>0$ is convex after adding $\lambda$ times its hull exactly when $\lambda|\conv X|\ge G(X)$, so
+$c(A_1)=1$ and $c(A_1+A_1)=c(\{0,2,4\}\times[0,2])=1/2$.
+
+\begin{example}\label{ex:eq}
+Take $(A_1,A_2,A_3)=(A_1,\Delta,\Delta)$. The face of $A_1+\Delta$ in direction $u=(0,1)$ is $\{0,2\}\times\{2\}$, of
+index $1$, and $c(A_1+\Delta)\le\max\{c(A_1),c(\Delta)\}=1$ by Lemma~\ref{lem:cover}; so $c(A_1+\Delta)=1$. Similarly
+$c(A_1+2\Delta)=1$ and $c(2\Delta)=0$. Both sides of~\eqref{eq:frac} equal $1$. At $u=(0,1)$, $J(u)=\{1\}$, the sets
+$\{1,2\}$ and $\{1,3\}$ contain it and $\{2,3\}$ misses it, and the three indices are attained on the faces in
+direction $u$.
+\end{example}
+
+\begin{example}\label{ex:strict}
+Take $(A_1,A_2,A_3)=(A_1,\Delta,A_1)$. Here $c(A_1+\Delta)=1$ twice and $c(A_1+A_1)=1/2$, so the right side
+of~\eqref{eq:frac} is $5/4$, while $c(A_1+\Delta+A_1)\le\max\{c(A_1+A_1),c(\Delta)\}=1/2$. The inequality is strict,
+and indeed (a) or (b) fails at each of the five edge normals: at $(0,1)$ and $(1,0)$, $J(u)=\{1,3\}$ is split by
+$\{1,2\}$; at $(0,-1)$ and $(-1,0)$, $J(u)=\{1,2,3\}$ is split by every set; at $(1,1)/\sqrt2$, $J(u)=\{2\}$ satisfies
+(a), but the face of $A_1+\Delta$ is a point plus a segment, of index $0<1$. In every other direction the faces are
+points and (b) fails.
+\end{example}
+
+\begin{remark}\label{rem:hull}
+In (a) the set $J(u)$ is defined through the faces of the convex hulls. If one uses instead the indices $i$ for which
+$F(A_i,u)$ is a segment of positive length, then in Example~\ref{ex:strict} at $u=(0,1)$ this set is empty, since
+$F(A_1,u)=\{0,2\}\times\{1\}$ is not a segment; (a) then holds trivially, (b) holds as well, and yet the inequality is
+strict.
+\end{remark}
+
+The values in both examples, and the data of (a) and (b) at the five edge normals, are checked in exact rational
+arithmetic by the script described under Data availability.
+
+\section{What remains open}\label{sec:open}
+
+Theorem~\ref{thm:poly} needs the hulls to be polygons only to know that the supremum in Theorem~\ref{thm:faces} is
+attained; whenever it is attained at some $u$, the proof of Theorem~\ref{thm:poly} gives (a) and (b) at that $u$. Three
+cases are not covered. When some $\conv A_i$ has empty interior, Meyer's example shows that equality can hold with a
+nontrivial partition, and we do not know whether (a) and (b) are then necessary. For general planar hulls with interior
+the supremum may fail to be attained. For $n\ge3$ the faces of $A_{[m]}$ need not lie on lines, so the equality theorem
+on the line no longer applies to them.
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo}
+and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents
+record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and
+audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math
+Brain repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Data availability}
+No data were generated or analysed in this work. A Python script that checks, in exact rational arithmetic, the
+indices in Examples~\ref{ex:eq} and~\ref{ex:strict}, the sets $J(u)$ and conditions (a) and (b) at the five edge
+normals, and the set-face variant of Remark~\ref{rem:hull}, is \texttt{code/check\_examples.py} in the repository of
+this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI proving problems. Codex agents (OpenAI) produced the criterion, the
+outline of its proof and the two examples. Claude agents (Anthropic) checked them against~\cite{Me24,Me25}, contributed
+the definition of $J(u)$ through the convex hulls (Remark~\ref{rem:hull}), the compactness argument in
+Proposition~\ref{prop:faces} and the reduction in Remark~\ref{rem:real}, and wrote the script and the manuscript. The
+question, the inequality~\eqref{eq:frac} and its equality cases on the line are due to Meyer~\cite{Me24,Me25}. The
+author directed the work and is responsible for the content of the paper and for decisions concerning its
+dissemination.
+
+\appendix
+\section{Notation}
+
+{\small
+\begin{tabular}{lp{0.47\textwidth}p{0.3\textwidth}}
+\toprule
+Symbol & Meaning & First appearance\\ \midrule
+$c(A)$ & Schneider non-convexity index & Section~\ref{sec:intro}\\
+$A,B,X$; $C$ & compact sets in a general statement & Section~\ref{sec:intro}; Section~\ref{sec:prelim}\\
+$i,j,e$ & indices in $[m]$; in Section~\ref{sec:struct}, $i$ is the index of Lemma~\ref{lem:struct} & Section~\ref{sec:intro}\\
+$S,R$ & subsets of $[m]$; subsets of $J(u)$ & Section~\ref{sec:intro}; proof of Theorem~\ref{thm:poly}\\
+$T$, $t$ & right and left side of~\eqref{eq:frac} & proofs in Sections~\ref{sec:struct} and~\ref{sec:faces}\\
+$\lambda,\mu$ & dilation factors & Section~\ref{sec:intro}; Lemma~\ref{lem:basic}\\
+$\beta$, $[m]$ & fractional partition of $[m]=\{1,\dots,m\}$ & Section~\ref{sec:intro}\\
+$A_S$, $K_S$, $K$ & $\sum_{i\in S}A_i$; its convex hull; $K_{[m]}$ & Section~\ref{sec:intro}\\
+$F(X,u)$ & face of $X$ in direction $u$ & Section~\ref{sec:intro}\\
+$J(u)$ & indices whose hull has a face in direction $u$ that is not a point & Section~\ref{sec:intro}\\
+$U_q(A)$ & $(1-q)A+q\conv A$ & Section~\ref{sec:prelim}\\
+$G(X)$ & largest gap of $X\subset\mathbb{R}$ & Lemma~\ref{lem:line}\\
+$P$, $\Omega$ & sets of positive weight; partitions with support $P$ & Remark~\ref{rem:real}\\
+$L$ & a convex body & Section~\ref{sec:faces}\\
+$Z$, $E$, $Y$, $W$ & sets from Lemma~\ref{lem:struct} and its use & Lemma~\ref{lem:struct}\\
+$C_d$ & $\{y:\ y-dK\subset(1-d)K\}$ & Proposition~\ref{prop:faces}\\
+$B_i$, $\gamma$ & faces moved onto $u^\perp$; induced partition of $J(u)$ & proof of Theorem~\ref{thm:poly}\\
+$A_1$, $\Delta$ & two vertical segments; a triangle & Section~\ref{sec:ex}\\ \bottomrule
+\end{tabular}}
+
+No constant changes meaning from line to line. Inside a single proof the letters $a,k,x,y$ denote points of the sets
+at hand, and $q,r,d,\delta$ denote numbers in $(0,1)$ or small positive numbers.
+
+\begin{thebibliography}{99}
+\bibitem{Me25} M.~Meyer, \emph{Measuring the convexity of compact sumsets with the Schneider non-convexity index},
+J. Inequal. Appl. \textbf{2025} (2025), Paper No.~103, \url{https://doi.org/10.1186/s13660-025-03356-w}.
+\bibitem{Me24} M.~Meyer, \emph{Measuring the convexity of compact sumsets with the Schneider non-convexity index},
+preprint, version~1, 2024, \arxiv{2405.00221v1}.
+\bibitem{Sch75} R.~Schneider, \emph{A measure of convexity for compact sets}, Pacific J. Math. \textbf{58} (1975),
+no.~2, 617--625, \url{https://doi.org/10.2140/pjm.1975.58.617}.
+\bibitem{FMMZ} M.~Fradelizi, M.~Madiman, A.~Marsiglietti and A.~Zvavitch, \emph{The convexification effect of
+Minkowski summation}, EMS Surv. Math. Sci. \textbf{5} (2018), no.~1--2, 1--64, \url{https://doi.org/10.4171/EMSS/26}.
+\bibitem{BM} F.~Barthe and M.~Madiman, \emph{Volumes of subset Minkowski sums and the Lyusternik region}, Discrete
+Comput. Geom. \textbf{71} (2024), no.~3, 823--848, \url{https://doi.org/10.1007/s00454-023-00606-w}.
+\bibitem{Ro} R.~T.~Rockafellar, \emph{Convex analysis}, Princeton Mathematical Series~28, Princeton University Press,
+Princeton, NJ, 1970.
+\bibitem{ShLine} Y.~Shmalo, \emph{The Schneider non-convexity index of Minkowski sums on the line}, 2026,
+\url{https://doi.org/10.5281/zenodo.24568354}.
+\bibitem{ShExp} Y.~Shmalo, \emph{One level of exposed sets decides finite convexification}, 2026,
+\url{https://doi.org/10.5281/zenodo.24593318}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026, \url{https://doi.org/10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
